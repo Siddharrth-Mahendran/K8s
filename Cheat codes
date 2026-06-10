@@ -1,0 +1,496 @@
+# 1. Cluster Commands
+
+### Check Cluster Info
+
+kubectl cluster-info
+
+### View Kubernetes Version
+
+kubectl version
+```
+
+### View API Resources
+
+kubectl api-resources
+```
+
+### View API Versions
+
+kubectl api-versions
+```
+
+---
+
+# 2. Node Commands
+
+### List Nodes
+
+kubectl get nodes
+```
+
+### Detailed Node Information
+
+kubectl describe node <node-name>
+```
+
+### Node Resource Usage
+
+kubectl top node
+```
+
+### Mark Node Unschedulable
+
+kubectl cordon <node-name>
+```
+
+### Allow Scheduling Again
+
+kubectl uncordon <node-name>
+```
+
+### Drain Node
+
+kubectl drain <node-name> --ignore-daemonsets
+```
+
+---
+
+# 3. Namespace Commands
+
+### List Namespaces
+
+kubectl get ns
+```
+
+### Create Namespace
+
+kubectl create ns dev
+```
+
+### Delete Namespace
+
+```bash
+kubectl delete ns dev
+```
+
+---
+
+# 4. Pod Commands
+
+### List Pods
+
+
+kubectl get pods
+```
+
+### List All Pods
+
+kubectl get pods -A
+```
+
+### Wide Output
+
+kubectl get pods -o wide
+```
+
+### Describe Pod
+
+kubectl describe pod nginx
+```
+
+### Pod YAML
+
+kubectl get pod nginx -o yaml
+```
+
+### Pod JSON
+
+kubectl get pod nginx -o json
+```
+
+### Delete Pod
+
+kubectl delete pod nginx
+```
+
+### Create Pod
+
+kubectl run nginx --image=nginx
+```
+
+---
+
+# 5. Deployment Commands
+
+### List Deployments
+
+kubectl get deploy
+```
+
+### Create Deployment
+
+kubectl create deployment nginx --image=nginx
+```
+
+### Scale Deployment
+
+kubectl scale deployment nginx --replicas=5
+```
+
+### Restart Deployment
+
+kubectl rollout restart deployment nginx
+```
+
+### Deployment History
+
+kubectl rollout history deployment nginx
+```
+
+### Rollback Deployment
+
+```bash
+kubectl rollout undo deployment nginx
+```
+
+### Delete Deployment
+
+```bash
+kubectl delete deployment nginx
+```
+
+---
+
+# 6. Service Commands
+
+### List Services
+
+```bash
+kubectl get svc
+```
+
+### Describe Service
+
+```bash
+kubectl describe svc nginx
+```
+
+### Expose Deployment
+
+```bash
+kubectl expose deployment nginx --port=80 --type=NodePort
+```
+
+### Delete Service
+
+```bash
+kubectl delete svc nginx
+```
+
+---
+
+# 7. ReplicaSet Commands
+
+### View ReplicaSets
+
+```bash
+kubectl get rs
+```
+
+### Describe ReplicaSet
+
+```bash
+kubectl describe rs nginx
+```
+
+---
+
+# 8. ConfigMap Commands
+
+### Create ConfigMap
+
+```bash
+kubectl create configmap myconfig --from-literal=name=sid
+```
+
+### View ConfigMaps
+
+```bash
+kubectl get configmaps
+```
+
+### Describe ConfigMap
+
+```bash
+kubectl describe configmap myconfig
+```
+
+---
+
+# 9. Secret Commands
+
+### Create Secret
+
+```bash
+kubectl create secret generic mysecret \
+--from-literal=username=admin \
+--from-literal=password=pass123
+```
+
+### List Secrets
+
+```bash
+kubectl get secrets
+```
+
+### Describe Secret
+
+```bash
+kubectl describe secret mysecret
+```
+
+---
+
+# 10. Logs Commands
+
+### View Logs
+
+```bash
+kubectl logs nginx
+```
+
+### Follow Logs
+
+```bash
+kubectl logs -f nginx
+```
+
+### Previous Container Logs
+
+```bash
+kubectl logs nginx --previous
+```
+
+### Multi-container Pod
+
+```bash
+kubectl logs nginx -c app
+```
+
+---
+
+# 11. Exec Commands
+
+### Enter Container
+
+```bash
+kubectl exec -it nginx -- /bin/bash
+```
+
+### Execute Command
+
+```bash
+kubectl exec nginx -- ls -l
+```
+
+---
+
+# 12. File Copy Commands
+
+### Copy Local → Pod
+
+```bash
+kubectl cp test.txt nginx:/tmp/
+```
+
+### Copy Pod → Local
+
+```bash
+kubectl cp nginx:/tmp/test.txt .
+```
+
+---
+
+# 13. YAML Commands
+
+### Apply YAML
+
+```bash
+kubectl apply -f app.yaml
+```
+
+### Apply Directory
+
+```bash
+kubectl apply -f manifests/
+```
+
+### Delete YAML Resources
+
+```bash
+kubectl delete -f app.yaml
+```
+
+### Dry Run
+
+```bash
+kubectl apply -f app.yaml --dry-run=client
+```
+
+---
+
+# 14. Resource Monitoring
+
+### Pod Usage
+
+```bash
+kubectl top pod
+```
+
+### Node Usage
+
+```bash
+kubectl top node
+```
+
+---
+
+# 15. Events
+
+### View Events
+
+```bash
+kubectl get events
+```
+
+### Sort Events
+
+```bash
+kubectl get events --sort-by=.metadata.creationTimestamp
+```
+
+---
+
+# 16. Context Commands
+
+### View Contexts
+
+```bash
+kubectl config get-contexts
+```
+
+### Current Context
+
+```bash
+kubectl config current-context
+```
+
+### Switch Context
+
+```bash
+kubectl config use-context dev
+```
+
+---
+
+# 17. Label Commands
+
+### Add Label
+
+```bash
+kubectl label pod nginx env=prod
+```
+
+### View Labels
+
+```bash
+kubectl get pods --show-labels
+```
+
+---
+
+# 18. Annotation Commands
+
+### Add Annotation
+
+```bash
+kubectl annotate pod nginx owner=sid
+```
+
+---
+
+# 19. Port Forwarding
+
+### Access Pod Locally
+
+```bash
+kubectl port-forward pod/nginx 8080:80
+```
+
+### Access Service Locally
+
+```bash
+kubectl port-forward svc/nginx 8080:80
+```
+
+---
+
+# 20. Troubleshooting Commands (Most Important)
+
+### What is Running?
+
+```bash
+kubectl get all
+```
+
+### Complete Cluster Status
+
+```bash
+kubectl get all -A
+```
+
+### Describe Problem Resource
+
+```bash
+kubectl describe pod <pod-name>
+```
+
+### Check Logs
+
+```bash
+kubectl logs <pod-name>
+```
+
+### Open Shell
+
+```bash
+kubectl exec -it <pod-name> -- sh
+```
+
+### View Events
+
+```bash
+kubectl get events
+```
+
+---
+
+# Daily Kubernetes Admin Cheat Sheet
+
+```bash
+kubectl get nodes
+kubectl get pods -A
+kubectl get svc -A
+kubectl get deploy -A
+kubectl get events
+kubectl top node
+kubectl top pod
+kubectl describe pod <pod>
+kubectl logs <pod>
+kubectl exec -it <pod> -- bash
+kubectl get all -A
+```
+
+These ~50 commands cover about **90% of real-world Kubernetes administration and troubleshooting tasks** you'll use in labs, interviews, and production environments. 🚀
+
+Next, I can give you a **Linux Admin → Kubernetes Admin mapping table** (systemctl, ps, netstat, journalctl equivalents in Kubernetes), which makes Kubernetes much easier for Linux admins to learn.
